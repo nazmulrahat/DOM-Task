@@ -1,0 +1,182 @@
+
+// Task 1
+
+// let number = 0;
+// const num = document.getElementById("count")
+// const add = document.getElementById("add")
+// const sub = document.getElementById("sub")
+// const reset = document.getElementById("reset")
+// num.innerText = number
+
+
+// add.addEventListener("click", function(){
+
+// number++
+// num.innerText = number
+
+// })
+// sub.addEventListener("click", function(){
+
+// if(number>0){
+//     number--
+//     num.innerText = number
+// }
+// else{
+//     alert("No negative count")
+// }
+
+// })
+// reset.addEventListener("click", function(){
+
+// if(number>0){
+//     number = 0
+// num.innerText = number
+// }
+// else{
+//     alert("Already Reset Done")
+// }
+
+// })
+
+
+// task 2
+
+// const textArea = document.getElementById("textArea")
+// const textCount = document.getElementById("textCount")
+// const word = document.getElementById("word")
+// const btn = document.getElementById("submit")
+
+//   btn.style.cursor = "not-allowed"
+//   btn.style.backgroundColor = "gray"
+
+
+
+
+// textArea.addEventListener("input", function(){
+//    if(textArea.value.length <= 100){
+//     textCount.innerText = textArea.value.length
+  
+
+// let text = textArea.value;
+// let words = text.split(" ");
+// word.innerText = words.length
+
+// if(textArea.value.length <=100 && textArea.value.length >0 ){
+//     btn.style.cursor = "pointer"
+//   btn.style.backgroundColor = "green"
+// }
+// else{
+//      btn.style.cursor = "not-allowed"
+//   btn.style.backgroundColor = "gray"
+// }
+
+
+//    }
+//    else{
+//     textArea.value = textArea.value.slice(0,100)
+//     alert("Characters Limit 100")
+//     return
+//    }
+
+
+
+
+
+
+
+   
+// })
+
+
+
+
+// const red = document.getElementById("red")
+// const blue = document.getElementById("blue")
+// const green = document.getElementById("green")
+// const randomColor= document.getElementById("randomColor")
+// const resetColor = document.getElementById("resetColor")
+// const backGround = document.getElementById("backGround")
+
+
+
+// function randomColor() {
+//     const hex = "#" + Math.floor(Math.random() * 16777215).toString(16);
+//     return hex;
+// }
+
+
+// red.addEventListener("click",function(){
+
+// console.log("red");
+
+// })
+
+
+
+const red = document.getElementById("red")
+const blue = document.getElementById("blue")
+const green = document.getElementById("green")
+const randomColorBtn = document.getElementById("randomColor")
+const resetColor = document.getElementById("resetColor")
+const backGround = document.getElementById("backGround")
+const colorName = document.getElementById("colorName")
+const copy = document.getElementById("copy")
+const colorOfBg = getComputedStyle(backGround).backgroundColor
+
+function showColor() {
+    colorName.innerHTML = getComputedStyle(backGround).backgroundColor
+}
+function getRandomColor() {
+    const hex = "#" + Math.floor(Math.random() * 16777215).toString(16)
+    return hex
+}
+
+
+red.addEventListener("click", function(){
+
+    backGround.style.backgroundColor = "#FF0000"
+  showColor()
+})
+blue.addEventListener("click", function(){
+
+    backGround.style.backgroundColor = "#0000FF"
+  showColor()
+})
+green.addEventListener("click", function(){
+
+    backGround.style.backgroundColor = "#008000"
+  showColor()
+})
+
+randomColorBtn.addEventListener("click", function(){
+
+    backGround.style.backgroundColor = getRandomColor()
+  showColor()
+})
+resetColor.addEventListener("click", function(){
+
+    backGround.style.backgroundColor = ""
+showColor()
+})
+
+
+copy.addEventListener("click",function(){
+      navigator.clipboard.writeText(colorName.innerText);
+      alert("color code Copy successful")
+})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
