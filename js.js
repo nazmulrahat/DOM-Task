@@ -219,10 +219,13 @@ disBtn.addEventListener("click",function(){
 let discountPercentageNum = Number(discountPercentage.value)
 let discount =  (originalPriceNum *(discountPercentageNum/100))
 let finalPriceDisplay = originalPriceNum - discount
-if(discount<=100){
+if(discountPercentageNum<=100){
   originalPriceDisplay.innerText = originalPriceNum
   discountPercentageDisplay.innerText = discount
   finalPrice.innerText = finalPriceDisplay
+}
+else{
+  alert("Discount 100% er basi hobe na")
 }
 
 console.log(discount);
