@@ -219,13 +219,13 @@ disBtn.addEventListener("click",function(){
 let discountPercentageNum = Number(discountPercentage.value)
 let discount =  (originalPriceNum *(discountPercentageNum/100))
 let finalPriceDisplay = originalPriceNum - discount
-if(discountPercentageNum<=100){
+if(discountPercentageNum<=100 && discountPercentageNum >=0 && originalPriceNum >0){
   originalPriceDisplay.innerText = originalPriceNum
   discountPercentageDisplay.innerText = discount
   finalPrice.innerText = finalPriceDisplay
 }
 else{
-  alert("Discount 100% er basi hobe na")
+  alert("Sothik Number bosau")
 }
 
 console.log(discount);
