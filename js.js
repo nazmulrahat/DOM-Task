@@ -113,61 +113,93 @@
 
 
 
-const red = document.getElementById("red")
-const blue = document.getElementById("blue")
-const green = document.getElementById("green")
-const randomColorBtn = document.getElementById("randomColor")
-const resetColor = document.getElementById("resetColor")
-const backGround = document.getElementById("backGround")
-const colorName = document.getElementById("colorName")
-const copy = document.getElementById("copy")
-const colorOfBg = getComputedStyle(backGround).backgroundColor
+// const red = document.getElementById("red")
+// const blue = document.getElementById("blue")
+// const green = document.getElementById("green")
+// const randomColorBtn = document.getElementById("randomColor")
+// const resetColor = document.getElementById("resetColor")
+// const backGround = document.getElementById("backGround")
+// const colorName = document.getElementById("colorName")
+// const copy = document.getElementById("copy")
+// const colorOfBg = getComputedStyle(backGround).backgroundColor
 
-function showColor() {
-    colorName.innerHTML = getComputedStyle(backGround).backgroundColor
+// function showColor() {
+//     colorName.innerHTML = getComputedStyle(backGround).backgroundColor
+// }
+// function getRandomColor() {
+//     const hex = "#" + Math.floor(Math.random() * 16777215).toString(16)
+//     return hex
+// }
+
+
+// red.addEventListener("click", function(){
+
+//     backGround.style.backgroundColor = "#FF0000"
+//   showColor()
+// })
+// blue.addEventListener("click", function(){
+
+//     backGround.style.backgroundColor = "#0000FF"
+//   showColor()
+// })
+// green.addEventListener("click", function(){
+
+//     backGround.style.backgroundColor = "#008000"
+//   showColor()
+// })
+
+// randomColorBtn.addEventListener("click", function(){
+
+//     backGround.style.backgroundColor = getRandomColor()
+//   showColor()
+// })
+// resetColor.addEventListener("click", function(){
+
+//     backGround.style.backgroundColor = ""
+// showColor()
+// })
+
+
+// copy.addEventListener("click",function(){
+//       navigator.clipboard.writeText(colorName.innerText);
+//       alert("color code Copy successful")
+// })
+
+
+
+
+const ojon = document.getElementById("ojon")
+const ucchota = document.getElementById("ucchota")
+const bmiBtn = document.getElementById("bmiBtn")
+const displayBmi = document.getElementById("displayBmi")
+const displayBmiStatus = document.getElementById("displayBmiStatus")
+
+
+
+
+
+
+bmiBtn.addEventListener("click", function(){
+  let ucchotaNum = Number(ucchota.value)
+let ojonN = Number(ojon.value )
+let bmi = ojonN / ((ucchotaNum/100)**2)
+displayBmi.innerText = bmi.toFixed(2)
+if(bmi<18.5){
+displayBmiStatus.innerText = "Underweight"
 }
-function getRandomColor() {
-    const hex = "#" + Math.floor(Math.random() * 16777215).toString(16)
-    return hex
+else if(bmi>18.5 &&  bmi < 25){
+displayBmiStatus.innerText = "Normal weight"
+}
+else if(bmi>25&&  bmi < 30){
+displayBmiStatus.innerText = "Overweight"
+}
+else {
+displayBmiStatus.innerText = "Obesity range"
 }
 
 
-red.addEventListener("click", function(){
 
-    backGround.style.backgroundColor = "#FF0000"
-  showColor()
 })
-blue.addEventListener("click", function(){
-
-    backGround.style.backgroundColor = "#0000FF"
-  showColor()
-})
-green.addEventListener("click", function(){
-
-    backGround.style.backgroundColor = "#008000"
-  showColor()
-})
-
-randomColorBtn.addEventListener("click", function(){
-
-    backGround.style.backgroundColor = getRandomColor()
-  showColor()
-})
-resetColor.addEventListener("click", function(){
-
-    backGround.style.backgroundColor = ""
-showColor()
-})
-
-
-copy.addEventListener("click",function(){
-      navigator.clipboard.writeText(colorName.innerText);
-      alert("color code Copy successful")
-})
-
-
-
-
 
 
 
