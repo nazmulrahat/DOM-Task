@@ -204,34 +204,64 @@
 
 
 
-const originalPrice = document.getElementById("originalPrice")
-const discountPercentage = document.getElementById("discountPercentage")
-const disBtn = document.getElementById("disBtn")
-const originalPriceDisplay = document.getElementById("originalPriceDisplay")
-const discountPercentageDisplay = document.getElementById("discountPercentageDisplay")
-const finalPrice = document.getElementById("finalPrice")
+// const originalPrice = document.getElementById("originalPrice")
+// const discountPercentage = document.getElementById("discountPercentage")
+// const disBtn = document.getElementById("disBtn")
+// const originalPriceDisplay = document.getElementById("originalPriceDisplay")
+// const discountPercentageDisplay = document.getElementById("discountPercentageDisplay")
+// const finalPrice = document.getElementById("finalPrice")
 
 
 
 
-disBtn.addEventListener("click",function(){
-  let originalPriceNum = Number(originalPrice.value)
-let discountPercentageNum = Number(discountPercentage.value)
-let discount =  (originalPriceNum *(discountPercentageNum/100))
-let finalPriceDisplay = originalPriceNum - discount
-if(discountPercentageNum<=100 && discountPercentageNum >=0 && originalPriceNum >0){
-  originalPriceDisplay.innerText = originalPriceNum
-  discountPercentageDisplay.innerText = discount
-  finalPrice.innerText = finalPriceDisplay
+// disBtn.addEventListener("click",function(){
+//   let originalPriceNum = Number(originalPrice.value)
+// let discountPercentageNum = Number(discountPercentage.value)
+// let discount =  (originalPriceNum *(discountPercentageNum/100))
+// let finalPriceDisplay = originalPriceNum - discount
+// if(discountPercentageNum<=100 && discountPercentageNum >=0 && originalPriceNum >0){
+//   originalPriceDisplay.innerText = originalPriceNum
+//   discountPercentageDisplay.innerText = discount
+//   finalPrice.innerText = finalPriceDisplay
+// }
+// else{
+//   alert("Sothik Number bosau")
+// }
+
+// console.log(discount);
+
+// })
+
+
+
+
+
+const unit = document.getElementById("unit")
+const billBtn = document.getElementById("billBtn")
+const billDisplay = document.getElementById("billDisplay")
+
+
+
+
+billBtn.addEventListener("click", function(){
+  const unitNum = Number(unit.value)
+if(unitNum <= 100){
+let totalPrice = unitNum * 5
+billDisplay.innerText = totalPrice
+}
+else if ( unitNum > 100 && unitNum <= 200){
+let fast100 = 100 * 5
+let second100 = (unitNum - 100)* 7
+  let totalPrice = fast100 + second100
+billDisplay.innerText = totalPrice
 }
 else{
-  alert("Sothik Number bosau")
+let fast100 = 100 * 5
+let second100 = 100 * 7
+let otherUnits = (unitNum-200) * 10
+  let totalPrice = fast100 + second100 + otherUnits
+billDisplay.innerText = totalPrice
+
+
 }
-
-console.log(discount);
-
 })
-
-
-
-
