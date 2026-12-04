@@ -168,46 +168,66 @@
 
 
 
-const ojon = document.getElementById("ojon")
-const ucchota = document.getElementById("ucchota")
-const bmiBtn = document.getElementById("bmiBtn")
-const displayBmi = document.getElementById("displayBmi")
-const displayBmiStatus = document.getElementById("displayBmiStatus")
+// const ojon = document.getElementById("ojon")
+// const ucchota = document.getElementById("ucchota")
+// const bmiBtn = document.getElementById("bmiBtn")
+// const displayBmi = document.getElementById("displayBmi")
+// const displayBmiStatus = document.getElementById("displayBmiStatus")
 
 
 
 
 
 
-bmiBtn.addEventListener("click", function(){
-  let ucchotaNum = Number(ucchota.value)
-let ojonN = Number(ojon.value )
-let bmi = ojonN / ((ucchotaNum/100)**2)
-displayBmi.innerText = bmi.toFixed(2)
-if(bmi<18.5){
-displayBmiStatus.innerText = "Underweight"
+// bmiBtn.addEventListener("click", function(){
+//   let ucchotaNum = Number(ucchota.value)
+// let ojonN = Number(ojon.value )
+// let bmi = ojonN / ((ucchotaNum/100)**2)
+// displayBmi.innerText = bmi.toFixed(2)
+// if(bmi<18.5){
+// displayBmiStatus.innerText = "Underweight"
+// }
+// else if(bmi>18.5 &&  bmi < 25){
+// displayBmiStatus.innerText = "Normal weight"
+// }
+// else if(bmi>25&&  bmi < 30){
+// displayBmiStatus.innerText = "Overweight"
+// }
+// else {
+// displayBmiStatus.innerText = "Obesity range"
+// }
+
+
+
+// })
+
+
+
+
+const originalPrice = document.getElementById("originalPrice")
+const discountPercentage = document.getElementById("discountPercentage")
+const disBtn = document.getElementById("disBtn")
+const originalPriceDisplay = document.getElementById("originalPriceDisplay")
+const discountPercentageDisplay = document.getElementById("discountPercentageDisplay")
+const finalPrice = document.getElementById("finalPrice")
+
+
+
+
+disBtn.addEventListener("click",function(){
+  let originalPriceNum = Number(originalPrice.value)
+let discountPercentageNum = Number(discountPercentage.value)
+let discount =  (originalPriceNum *(discountPercentageNum/100))
+let finalPriceDisplay = originalPriceNum - discount
+if(discount<=100){
+  originalPriceDisplay.innerText = originalPriceNum
+  discountPercentageDisplay.innerText = discount
+  finalPrice.innerText = finalPriceDisplay
 }
-else if(bmi>18.5 &&  bmi < 25){
-displayBmiStatus.innerText = "Normal weight"
-}
-else if(bmi>25&&  bmi < 30){
-displayBmiStatus.innerText = "Overweight"
-}
-else {
-displayBmiStatus.innerText = "Obesity range"
-}
 
-
+console.log(discount);
 
 })
-
-
-
-
-
-
-
-
 
 
 
